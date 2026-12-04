@@ -5,11 +5,11 @@ COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 WORKDIR /code
 
 ENV UV_COMPILE_BYTECODE=1 \
-    UV_LINK_MODE=COPY \
+    UV_LINK_MODE=copy \
     PATH="/code/.venv/bin:$PATH"
 
 COPY pyproject.toml uv.lock ./
-RUN uv sync --fozen --no-dev --no-install-project
+RUN uv sync --fozen --no-dev --no-istall-project
 
 COPY alembic.ini ./
 COPY alembic ./alembic
